@@ -48,7 +48,7 @@ class ProductFixtures extends Fixture
             [
                 'name'      => 'Brosse à dent',
                 'price'     => '5.40',
-                'picture'   => 'brush.webp',
+                'picture'   => 'toothbrush.webp',
                 'descShort' => 'Bois de hêtre rouge issu de forêts gérées durablement',
                 'descLong'  => "Brosse à dents en bois de hêtre rouge, douce pour les dents et respectueuse de l'environnement.",
             ],

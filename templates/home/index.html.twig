@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - GreenGoodies{% endblock %}
+
+{% block body %}
+    {# Hero #}
+    <section class="hero">
+        <div class="hero__content">
+            <h1 class="hero__title">Bienvenue</h1>
+            <div class="hero__text">
+                <p>Découvrez notre univers de produits durables et éthiques pour une consommation responsable</p>
+                <p>Retrouvez des articles d'hygiène &amp; beauté, des accessoires &amp; boissons et du prêt à porter</p>
+            </div>
+        </div>
+        <img class="hero__image" src="{{ asset('images/home.webp') }}" width="731" height="751">
+    </section>
+
+    {# Produits #}
+    <section class="products" id="produits">
+        <h2 class="products__title">Nos produits</h2>
+
+        <div class="products__grid">
+            {% for product in products %}
+                <article class="product-card">
+                    <img class="product-card__image"
+                         src="{{ asset('images/products/' ~ product.picture) }}"
+                         alt="{{ product.name }}" width="480" height="474" loading="lazy">
+
+                    <div class="product-card__body">
+                        <div class="product-card__info">
+                            <h3 class="product-card__name">{{ product.name }}</h3>
+                            <p class="product-card__desc">{{ product.descShort }}</p>
+                        </div>
+                        <p class="product-card__price">{{ product.price|number_format(2, ',', ' ') }}€</p>
+                        <a href="#" class="product-card__btn">Voir le produit</a>   {# path('app_product', {id: product.id}) #}
+                    </div>
+                </article>
+            {% else %}
+                <p class="products__empty">Aucun produit pour le moment.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# Notre conviction #}
+    <section class="about">
+        <div class="about__content">
+            <div class="about__inner about__inner--narrow">
+                <h2 class="about__title">Notre conviction</h2>
+                <p class="about__text">Chez GreenGoodies, nous croyons en un monde où le commerce peut être synonyme de bien-être pour la planète et ses habitants. Notre mission est de vous proposer une sélection rigoureuse de produits qui allient qualité, durabilité et éthique</p>
+            </div>
+        </div>
+        <img class="about__image" src="{{ asset('images/connexion.webp') }}" width="487" height="646">
+    </section>
+
+    {# Nos valeurs #}
+    <section class="about about--reverse">
+        <img class="about__image" src="{{ asset('images/trash.webp') }}" width="487" height="646">
+        <div class="about__content">
+            <div class="about__inner">
+                <h2 class="about__title">Nos valeurs</h2>
+                <div class="about__text">
+                    <p>Durabilité : Nous sélectionnons soigneusement des produits qui respectent l'environnement et favorisent la durabilité.</p>
+                    <p>Éthique : Nous nous engageons à travailler avec des partenaires et des fournisseurs qui partagent nos valeurs éthiques.</p>
+                    <p>Écologie : Nous encourageons des pratiques respectueuses de l'écosystème et privilégions les matériaux écologiques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
