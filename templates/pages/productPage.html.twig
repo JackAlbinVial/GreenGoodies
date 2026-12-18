@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} - GreenGoodies{% endblock %}
+
+{% block body %}
+    <section class="product">
+        <img class="product__image"
+             src="{{ asset('images/products/' ~ product.picture) }}"
+             alt="{{ product.name }}" width="734" height="686">
+
+        <div class="product__content">
+            <h1 class="product__name">{{ product.name }}</h1>
+            <p class="product__price">{{ product.price|number_format(2, ',', ' ') }}€</p>
+
+            <h2 class="product__label">Description</h2>
+            <p class="product__desc">{{ product.descLong }}</p>
+
+            <div class="product__actions">
+                {% if app.user %}
+                    {# Formulaire quantité + « Ajouter au panier » : à faire à l'étape du panier #}
+                {% else %}
+                    <a href="#" class="btn">Se connecter pour commander</a>   {# path('app_login') #}
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -11,7 +11,7 @@ class HomeController extends AbstractController
     #[Route('/', name: 'app_home', methods: ['GET'])]
     public function index(ProductRepository $productRepository): Response
     {
-        return $this->render('home/index.html.twig', [
+        return $this->render('pages/index.html.twig', [
             'products' => $productRepository->findAll(),
         ]);
     }
