@@ -27,10 +27,10 @@
                     <li><a href="{{ path('app_home') }}#produits">Nos produits</a></li>
                     <li><a href="#">Mon panier</a></li>     {# path('app_cart') #}
                     <li><a href="#">Mon compte</a></li>     {# path('app_account') #}
-                    <li><a href="#">Déconnexion</a></li>    {# path('app_logout') #}
+                    <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>    {# path('app_logout') #}
                 {% else %}
-                    <li><a href="#">Connexion</a></li>      {# path('app_login') #}
-                    <li><a href="#">Inscription</a></li>    {# path('app_register') #}
+                    <li><a href="{{ path('app_login') }}">Connexion</a></li>      {# path('app_login') #}
+                    <li><a href="{{ path('app_register') }}">Inscription</a></li>    {# path('app_register') #}
                 {% endif %}
             </ul>
         </nav>

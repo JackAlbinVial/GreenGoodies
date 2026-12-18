@@ -19,7 +19,7 @@
                 {% if app.user %}
                     {# Formulaire quantité + « Ajouter au panier » : à faire à l'étape du panier #}
                 {% else %}
-                    <a href="#" class="btn">Se connecter pour commander</a>   {# path('app_login') #}
+                    <a href="{{ path('app_login') }}" class="btn">Se connecter pour commander</a>   {# path('app_login') #}
                 {% endif %}
             </div>
         </div>
