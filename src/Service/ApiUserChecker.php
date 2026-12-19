@@ -1,5 +1,5 @@
 <?php
-namespace App\Security;
+namespace App\Service;
 
 use App\Entity\User;
 use Symfony\Component\Security\Core\Exception\CustomUserMessageAccountStatusException;
