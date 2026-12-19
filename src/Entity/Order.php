@@ -4,6 +4,7 @@ namespace App\Entity;
 use App\Repository\OrderRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: OrderRepository::class)]
@@ -15,12 +16,16 @@ class Order
     #[ORM\Column]
     private ?int $id = null;
 
-    /**
-     * @var Collection<int, User>
-     */
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'customerOrders')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    private Collection $customer;
+    private ?User $customer = null;
+
+    /** null tant que la commande est un panier, date de validation ensuite */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $validatedAt = null;
+
+    #[ORM\Column(type : Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
+    private ?string $total = null;
 
     /**
      * @var Collection<int, OrderItem>
@@ -30,8 +35,7 @@ class Order
 
     public function __construct()
     {
-        $this->customer = new ArrayCollection();
-        $this->items    = new ArrayCollection();
+        $this->items = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -39,26 +43,38 @@ class Order
         return $this->id;
     }
 
-    /**
-     * @return Collection<int, User>
-     */
-    public function getCustomer(): Collection
+    public function getCustomer(): ?User
     {
         return $this->customer;
     }
 
-    public function addCustomer(User $customer): static
+    public function setCustomer(?User $customer): static
     {
-        if (! $this->customer->contains($customer)) {
-            $this->customer->add($customer);
-        }
+        $this->customer = $customer;
 
         return $this;
     }
 
-    public function removeCustomer(User $customer): static
+    public function getValidatedAt(): ?\DateTimeImmutable
     {
-        $this->customer->removeElement($customer);
+        return $this->validatedAt;
+    }
+
+    public function setValidatedAt( ? \DateTimeImmutable $validatedAt): static
+    {
+        $this->validatedAt = $validatedAt;
+
+        return $this;
+    }
+
+    public function getTotal(): ?string
+    {
+        return $this->total;
+    }
+
+    public function setTotal(?string $total): static
+    {
+        $this->total = $total;
 
         return $this;
     }
@@ -84,7 +100,6 @@ class Order
     public function removeItem(OrderItem $item): static
     {
         if ($this->items->removeElement($item)) {
-            // set the owning side to null (unless already changed)
             if ($item->getCustomerOrder() === $this) {
                 $item->setCustomerOrder(null);
             }

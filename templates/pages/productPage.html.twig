@@ -17,9 +17,21 @@
 
             <div class="product__actions">
                 {% if app.user %}
-                    {# Formulaire quantité + « Ajouter au panier » : à faire à l'étape du panier #}
+                    {{ form_start(cartForm, {attr: {novalidate: 'novalidate'}}) }}
+                        <div class="quantity" data-controller="quantity">
+                            {{ form_label(cartForm.quantity, null, {label_attr: {class: 'quantity__label'}}) }}
+                            <div class="quantity__control">
+                                <button type="button" class="quantity__btn" data-action="quantity#decrement" aria-label="Diminuer la quantité">-</button>
+                                {{ form_widget(cartForm.quantity, {attr: {class: 'quantity__input', 'data-quantity-target': 'input'}}) }}
+                                <button type="button" class="quantity__btn" data-action="quantity#increment" aria-label="Augmenter la quantité">+</button>
+                            </div>
+                            {{ form_errors(cartForm.quantity) }}
+                        </div>
+
+                        <button type="submit" class="btn">{{ inCart ? 'Mettre à jour' : 'Ajouter au panier' }}</button>
+                    {{ form_end(cartForm) }}
                 {% else %}
-                    <a href="{{ path('app_login') }}" class="btn">Se connecter pour commander</a>   {# path('app_login') #}
+                    <a href="{{ path('app_login') }}" class="btn">Se connecter pour commander</a>
                 {% endif %}
             </div>
         </div>

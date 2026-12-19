@@ -11,7 +11,7 @@
                 <h1 class="auth__title">Connexion</h1>
 
                 {% if error %}
-                    <p class="form-error form-error--global">Identifiants incorrects</p>
+                    <p class="form-error form-error--global">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
                 {% endif %}
 
                 <div class="form-group">
@@ -26,7 +26,7 @@
                            class="form-input" autocomplete="current-password" required>
                 </div>
 
-                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
 
                 <button type="submit" class="btn">Se connecter</button>
 

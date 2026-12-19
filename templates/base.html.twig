@@ -25,7 +25,7 @@
             <ul class="nav__links">
                 {% if app.user %}
                     <li><a href="{{ path('app_home') }}#produits">Nos produits</a></li>
-                    <li><a href="#">Mon panier</a></li>     {# path('app_cart') #}
+                    <li><a href="{{ path('app_cart') }}">Mon panier</a></li>    {# path('app_cart') #}
                     <li><a href="#">Mon compte</a></li>     {# path('app_account') #}
                     <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>    {# path('app_logout') #}
                 {% else %}

@@ -2,14 +2,42 @@
 namespace App\DataFixtures;
 
 use App\Entity\Product;
+use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-class ProductFixtures extends Fixture
+class AppFixtures extends Fixture
 {
+    public function __construct(
+        private UserPasswordHasherInterface $passwordHasher,
+    ) {
+    }
+
     public function load(ObjectManager $manager): void
     {
-        $products = [
+        $this->loadUsers($manager);
+        $this->loadProducts($manager);
+
+        $manager->flush();
+    }
+
+    private function loadUsers(ObjectManager $manager): void
+    {
+        $user = new User();
+        $user->setFirstname('Jean');
+        $user->setName('Dupont');
+        $user->setEmail('test@greengoodies.fr');
+        $user->setRoles(['ROLE_USER']);
+        $user->setApiAccess(false);
+        $user->setPassword($this->passwordHasher->hashPassword($user, 'password123'));
+
+        $manager->persist($user);
+    }
+
+    private function loadProducts(ObjectManager $manager): void
+    {
+        $productsData = [
             [
                 'name'      => "Kit d'hygiène recyclable",
                 'price'     => '24.99',
@@ -33,7 +61,7 @@ class ProductFixtures extends Fixture
             ],
             [
                 'name'      => 'Disques Démaquillants x3',
-                'price'     => '19.99',
+                'price'     => '19.90',
                 'picture'   => 'coton.webp',
                 'descShort' => 'Solution efficace pour vous démaquiller en douceur',
                 'descLong'  => 'Disques démaquillants réutilisables en coton bio, doux pour la peau et pour la planète, lavables en machine.',
@@ -41,51 +69,49 @@ class ProductFixtures extends Fixture
             [
                 'name'      => 'Bougie Lavande & Patchouli',
                 'price'     => '32.00',
-                'picture'   => 'candle.webp',
+                'picture'   => 'bougie.webp',
                 'descShort' => 'Cire naturelle',
                 'descLong'  => 'Bougie artisanale aux huiles essentielles de lavande et patchouli, pour créer une atmosphère relaxante et parfumée dans votre intérieur.',
             ],
             [
                 'name'      => 'Brosse à dent',
                 'price'     => '5.40',
-                'picture'   => 'toothbrush.webp',
+                'picture'   => 'brosse.webp',
                 'descShort' => 'Bois de hêtre rouge issu de forêts gérées durablement',
                 'descLong'  => "Brosse à dents en bois de hêtre rouge, douce pour les dents et respectueuse de l'environnement.",
             ],
             [
-                'name'      => 'Kit de couverts en bois',
+                'name'      => 'Kit couvert en bois',
                 'price'     => '12.30',
-                'picture'   => 'fork.webp',
+                'picture'   => 'couvert.webp',
                 'descShort' => 'Revêtement Bio en olivier & sac de transport',
                 'descLong'  => "Kit complet de couverts en bois d'olivier, idéal pour les repas à emporter ou les pique-niques, réutilisable et écologique.",
             ],
             [
-                'name'      => 'Nécessaire déodorant bio',
+                'name'      => 'Nécessaire, déodorant Bio',
                 'price'     => '8.50',
-                'picture'   => 'deodorant.webp',
+                'picture'   => 'deo.webp',
                 'descShort' => "50ml déodorant à l'eucalyptus",
-                'descLong'  => "Déodorant Nécessaire, une formule révolutionnaire composée exclusivement d'ingrédients naturels pour une protection efficace et bienfaisante. Chaque flacon de 50 ml renferme le secret d'une fraîcheur longue durée, sans compromettre votre bien-être ni l'environnement. Conçu avec soin, ce déodorant allie le pouvoir antibactérien des extraits de plantes aux vertus apaisantes des huiles essentielles, assurant une sensation de confort toute la journée. Grâce à sa formule non irritante et respectueuse de votre peau, Nécessaire offre une alternative saine aux déodorants conventionnels, tout en préservant l'équilibre naturel de votre corps.",
+                'descLong'  => "Déodorant Nécessaire, une formule révolutionnaire composée exclusivement d'ingrédients naturels pour une protection efficace et bienfaisante.\n\nChaque flacon de 50 ml renferme le secret d'une fraîcheur longue durée, sans compromettre votre bien-être ni l'environnement. Conçu avec soin, ce déodorant allie le pouvoir antibactérien des extraits de plantes aux vertus apaisantes des huiles essentielles, assurant une sensation de confort toute la journée.\n\nGrâce à sa formule non irritante et respectueuse de votre peau, Nécessaire offre une alternative saine aux déodorants conventionnels, tout en préservant l'équilibre naturel de votre corps.",
             ],
             [
-                'name'      => 'Savon bio',
+                'name'      => 'Savon Bio',
                 'price'     => '18.90',
-                'picture'   => 'soap.webp',
+                'picture'   => 'savon.webp',
                 'descShort' => 'Thé, Orange & Girofle',
                 'descLong'  => "Savon naturel et bio, fabriqué artisanalement pour nettoyer et nourrir la peau en douceur sans agresser l'environnement.",
             ],
         ];
 
-        foreach ($products as $data) {
+        foreach ($productsData as $data) {
             $product = new Product();
             $product->setName($data['name']);
-            $product->setDescShort($data['descShort']);
-            $product->setDescLong($data['descLong']);
             $product->setPrice($data['price']);
             $product->setPicture($data['picture']);
+            $product->setDescShort($data['descShort']);
+            $product->setDescLong($data['descLong']);
 
             $manager->persist($product);
         }
-
-        $manager->flush();
     }
 }
