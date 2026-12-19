@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte - GreenGoodies{% endblock %}
+
+{% block body %}
+    <section class="account-page">
+        <div class="account">
+            <h1 class="account__title">Mon compte</h1>
+
+            {% for message in app.flashes('success') %}
+                <p class="flash">{{ message }}</p>
+            {% endfor %}
+
+            {# Mes commandes #}
+            <div class="account__card">
+                <h2 class="account__subtitle">Mes commandes</h2>
+
+                {% if orders is empty %}
+                    <p class="account__empty">Vous n'avez pas encore passé de commande.</p>
+                {% else %}
+                    <table class="orders">
+                        <thead>
+                            <tr>
+                                <th scope="col">N°</th>
+                                <th scope="col">Date</th>
+                                <th scope="col" class="orders__price">Prix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                                <tr>
+                                    <td>{{ '%02d'|format(order.id) }}</td>
+                                    <td>{{ order.validatedAt|date('d/m/Y') }}</td>
+                                    <td class="orders__price">{{ order.total|number_format(2, ',', ' ') }}€</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            </div>
+
+            {# Mon accès API #}
+            <div class="account__card">
+                <h2 class="account__subtitle">Mon accès API</h2>
+                <form method="post" action="{{ path('app_account_api_toggle') }}" class="account__action">
+                    <input type="hidden" name="_token" value="{{ csrf_token('api_toggle') }}">
+                    <button type="submit" class="btn">
+                        {{ app.user.apiAccess ? 'Désactiver mon accès API' : 'Activer mon accès API' }}
+                    </button>
+                </form>
+            </div>
+
+            {# Supprimer mon compte #}
+            <div class="account__card">
+                <form method="post" action="{{ path('app_account_delete') }}" class="account__action account__action--alone"
+                      onsubmit="return confirm('Voulez-vous vraiment supprimer votre compte ? Toutes vos commandes seront supprimées. Cette action est irréversible.');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('account_delete') }}">
+                    <button type="submit" class="btn">Supprimer mon compte</button>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}

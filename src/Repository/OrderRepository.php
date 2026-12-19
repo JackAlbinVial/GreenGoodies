@@ -1,8 +1,8 @@
 <?php
-
 namespace App\Repository;
 
 use App\Entity\Order;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -14,6 +14,22 @@ class OrderRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Order::class);
+    }
+
+    /**
+     * Commandes validées d'un utilisateur, de la plus récente à la plus ancienne
+     *
+     * @return Order[]
+     */
+    public function findValidatedByCustomer(User $user): array
+    {
+        return $this->createQueryBuilder('o')
+            ->andWhere('o.customer = :user')
+            ->andWhere('o.validatedAt IS NOT NULL')
+            ->setParameter('user', $user)
+            ->orderBy('o.validatedAt', 'DESC')
+            ->getQuery()
+            ->getResult();
     }
 
 //    /**

@@ -3,6 +3,9 @@
 {% block title %}Accueil - GreenGoodies{% endblock %}
 
 {% block body %}
+{% for message in app.flashes('success') %}
+    <p class="flash flash--page">{{ message }}</p>
+{% endfor %}
     {# Hero #}
     <section class="hero">
         <div class="hero__content">
