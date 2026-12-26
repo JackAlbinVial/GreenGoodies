@@ -92,7 +92,7 @@ Créer un fichier `.env.local` à la racine du projet (il n'est pas versionné) 
 DATABASE_URL="mysql://utilisateur:motdepasse@127.0.0.1:3306/greengoodies?serverVersion=8.0&charset=utf8mb4"
 
 # ou PostgreSQL
-# DATABASE_URL="postgresql://utilisateur:motdepasse@127.0.0.1:5432/greengoodies?serverVersion=16&charset=utf8"
+DATABASE_URL="postgresql://utilisateur:motdepasse@127.0.0.1:5432/greengoodies?serverVersion=16&charset=utf8"
 
 # Passphrase des clés JWT (choisir une valeur personnelle)
 JWT_PASSPHRASE=votre_passphrase_secrete
