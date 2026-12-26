@@ -10,6 +10,10 @@ class ApiUserChecker implements UserCheckerInterface
 {
     public function checkPreAuth(UserInterface $user): void
     {
+    }
+
+    public function checkPostAuth(UserInterface $user): void
+    {
         if (! $user instanceof User) {
             return;
         }
@@ -19,9 +23,5 @@ class ApiUserChecker implements UserCheckerInterface
                 "Accès API non activé. Activez-le depuis la page Mon compte."
             );
         }
-    }
-
-    public function checkPostAuth(UserInterface $user): void
-    {
     }
 }

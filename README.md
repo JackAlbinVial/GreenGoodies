@@ -13,6 +13,7 @@ Projet réalisé avec **Symfony**, dans le respect de bonnes pratiques de **gree
 - [Prérequis](#prérequis)
 - [Installation](#installation)
 - [Compte de test](#compte-de-test)
+- [API](#api)
 
 ---
 
@@ -140,3 +141,64 @@ Le site est accessible sur [http://localhost:8000](http://localhost:8000).
 L'accès API de ce compte est **désactivé** par défaut : il s'active depuis la page **Mon compte**.
 
 ---
+
+## API
+
+L'API renvoie des données au format JSON. Elle est **stateless** : chaque requête est authentifiée par un token JWT.
+
+Un utilisateur ne peut utiliser l'API que s'il a **activé son accès** depuis la page Mon compte. Cette vérification est faite à la connexion **et à chaque requête** : si l'accès est désactivé, les tokens déjà délivrés sont refusés immédiatement.
+
+### Obtenir un token
+
+`POST /api/login`
+
+Corps de la requête :
+
+```json
+{
+    "username": "test@greengoodies.fr",
+    "password": "password123"
+}
+```
+
+Réponse `200` :
+
+```json
+{
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9..."
+}
+```
+
+Réponses d'erreur :
+
+- `401` : identifiants incorrects
+- `401` : accès API non activé
+
+### Liste des produits
+
+`GET /api/products`
+
+En-tête requis :
+
+```
+Authorization: Bearer <token>
+```
+
+Réponse `200` :
+
+```json
+[
+    {
+        "id": 1,
+        "name": "Kit d'hygiène recyclable",
+        "shortDescription": "Pour une salle de bain éco-friendly",
+        "fullDescription": "Un kit complet d'hygiène personnelle...",
+        "price": 24.99,
+        "picture": "kit.webp"
+    }
+]
+```
+
+Réponse d'erreur :
+
+- `401` : token absent, invalide ou expiré, ou accès API désactivé

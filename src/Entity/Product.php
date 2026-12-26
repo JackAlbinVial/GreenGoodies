@@ -5,6 +5,7 @@ use App\Repository\ProductRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
@@ -26,15 +27,16 @@ class Product
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
     #[Assert\NotBlank]
     #[Assert\Positive]
-    #[Groups(['product:read'])]
     private ?string $price = null;
 
     #[ORM\Column(length: 255)]
     #[Groups(['product:read'])]
+    #[SerializedName('shortDescription')]
     private ?string $descShort = null;
 
     #[ORM\Column(type: Types::TEXT)]
     #[Groups(['product:read'])]
+    #[SerializedName('fullDescription')]
     private ?string $descLong = null;
 
     public function getId(): ?int
@@ -69,6 +71,13 @@ class Product
     public function getPrice(): ?string
     {
         return $this->price;
+    }
+
+    #[Groups(['product:read'])]
+    #[SerializedName('price')]
+    public function getPriceAsFloat(): float
+    {
+        return (float) $this->price;
     }
 
     public function setPrice(string $price): static
