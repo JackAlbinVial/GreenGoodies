@@ -180,20 +180,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->customerOrders;
     }
 
-    public function addOrder(Order $order): static
+    public function addCustomerOrder(Order $customerOrder): static
     {
-        if (! $this->customerOrders->contains($order)) {
-            $this->customerOrders->add($order);
-            $order->addCustomer($this);
+        if (! $this->customerOrders->contains($customerOrder)) {
+            $this->customerOrders->add($customerOrder);
+            $customerOrder->setCustomer($this);
         }
 
         return $this;
     }
 
-    public function removeOrder(Order $order): static
+    public function removeCustomerOrder(Order $customerOrder): static
     {
-        if ($this->customerOrders->removeElement($order)) {
-            $order->removeCustomer($this);
+        if ($this->customerOrders->removeElement($customerOrder)) {
+            // Détache la commande de l'utilisateur (sauf si elle a déjà changé de client)
+            if ($customerOrder->getCustomer() === $this) {
+                $customerOrder->setCustomer(null);
+            }
         }
 
         return $this;

@@ -1,6 +1,7 @@
 <?php
 namespace App\Controller;
 
+use App\Form\LoginFormType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -15,9 +16,14 @@ class SecurityController extends AbstractController
             return $this->redirectToRoute('app_home');
         }
 
+        // Pré-remplit l'email saisi lors de la dernière tentative
+        $form = $this->createForm(LoginFormType::class, [
+            '_username' => $authenticationUtils->getLastUsername(),
+        ]);
+
         return $this->render('security/login.html.twig', [
-            'last_username' => $authenticationUtils->getLastUsername(),
-            'error'         => $authenticationUtils->getLastAuthenticationError(),
+            'loginForm' => $form,
+            'error'     => $authenticationUtils->getLastAuthenticationError(),
         ]);
     }
 
