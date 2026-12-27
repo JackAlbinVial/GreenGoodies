@@ -14,6 +14,7 @@ security:
             security: false
         api_login:
             pattern: ^/api/login
+            methods: [POST]
             stateless: true
             provider: app_user_provider
             user_checker: App\Service\ApiUserChecker

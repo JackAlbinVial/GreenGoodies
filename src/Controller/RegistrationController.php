@@ -11,8 +11,20 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
+/**
+ * Inscription d'un nouvel utilisateur.
+ */
 class RegistrationController extends AbstractController
 {
+    /**
+     * Affiche et traite le formulaire d'inscription.
+     *
+     * Les champs sont vérifiés par les contraintes de RegistrationFormType
+     * (champs obligatoires, email valide, mots de passe identiques, CGU acceptées)
+     * et l'unicité de l'email par la contrainte UniqueEntity de l'entité User.
+     * Si tout est valide, l'utilisateur est enregistré, connecté automatiquement
+     * et redirigé vers la page d'accueil.
+     */
     #[Route('/inscription', name: 'app_register')]
     public function register(
         Request $request,
@@ -20,6 +32,7 @@ class RegistrationController extends AbstractController
         Security $security,
         EntityManagerInterface $entityManager,
     ): Response {
+        // Un utilisateur déjà connecté n'a pas besoin de s'inscrire
         if ($this->getUser()) {
             return $this->redirectToRoute('app_home');
         }
@@ -29,6 +42,7 @@ class RegistrationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // Le mot de passe en clair n'est pas stocké : on enregistre uniquement sa version hashée
             $plainPassword = $form->get('plainPassword')->getData();
             $user->setPassword($passwordHasher->hashPassword($user, $plainPassword));
 
