@@ -161,18 +161,11 @@ Corps de la requête :
 }
 ```
 
-Réponse `200` :
-
-```json
-{
-    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9..."
-}
-```
-
-Réponses d'erreur :
-
-- `401` : identifiants incorrects
-- `401` : accès API non activé
+| Cas                     | Statut | Corps de la réponse                                                                         |
+| ----------------------- | ------ | ------------------------------------------------------------------------------------------- |
+| Identifiants corrects   | `200`  | `{ "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9..." }`                                    |
+| Identifiants incorrects | `401`  | `{ "code": 401, "message": "Identifiants incorrects." }`                                    |
+| Accès API non activé    | `403`  | `{ "code": 403, "message": "Accès API non activé. Activez-le depuis la page Mon compte." }` |
 
 ### Liste des produits
 
